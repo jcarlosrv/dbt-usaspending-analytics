@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# DuckDB local warehouse (rebuilt from ingest + dbt build)
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+
+# Secrets / local config
+.env
+profiles.yml
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Debug scratch
+test.py
