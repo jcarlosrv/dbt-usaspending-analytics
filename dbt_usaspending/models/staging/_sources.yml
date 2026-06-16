@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: usaspending
+    schema: main
+    description: Raw tables loaded from USAspending.gov API via ingest_raw.py
+    tables:
+      - name: raw_awards
+        description: Federal awards (contracts + grants) for FY2024
+        loaded_at_field: start_date
+        freshness: 
+            warn_after: {count: 30, period: day}
+            error_after: {count: 30, period: day}
+      

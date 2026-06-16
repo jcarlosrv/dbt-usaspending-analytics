@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: int_awards_enriched
+    description: Awards joined with award type descriptions and fiscal year derived
+    columns:
+      - name: award_id
+        tests:
+          - not_null

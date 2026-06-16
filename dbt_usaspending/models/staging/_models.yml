@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_awards
+    description: Cleaned and typed federal awards from USAspending raw data
+    columns:
+      - name: award_id
+        tests:
+          - unique 
+          - not_null 
+      - name: award_amount_usd
+        tests:
+          - not_null 
+      - name: award_category
+        tests:
+          - accepted_values:
+                arguments:
+                    values: ['CONTRACTS', 'GRANTS']

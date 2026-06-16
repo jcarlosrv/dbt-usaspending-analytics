@@ -1,0 +1,9 @@
+type_code,type_description,category
+A,BPA Call,contracts
+B,Purchase Order,contracts
+C,Delivery Order,contracts
+D,Definitive Contract,contracts
+02,Block Grant,grants
+03,Formula Grant,grants
+04,Project Grant,grants
+05,Cooperative Agreement,grants

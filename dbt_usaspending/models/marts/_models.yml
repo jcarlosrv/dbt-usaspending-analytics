@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_agency
+    description:  One row per unique awarding agency
+    columns:
+      - name: agency_key
+        tests:
+          - unique
+          - not_null
+      - name: agency_name
+        tests:
+          -  not_null
+
+  - name: dim_recipient
+    description: One row per unique award recipient
+    columns:
+      - name: recipient_key
+        tests:
+          - unique
+          - not_null
+              
+  - name: fct_awards
+    description: One row per federal award incrementally loaded
+    columns:
+      - name: award_id
+        tests:
+          - unique
+          - not_null
+      - name: agency_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_agency')
+                field: agency_key
+      - name: recipient_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_recipient')
+                field: recipient_key

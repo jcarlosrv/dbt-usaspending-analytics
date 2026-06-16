@@ -1,0 +1,26 @@
+version: 2
+
+seeds:
+  - name: award_type_codes
+    description: >
+      Static lookup mapping USAspending award type codes (A/B/C/D for
+      contracts, 02-05 for grants) to a description and category. Loaded
+      but not joined into any model in the current build. The ingest
+      (scripts/ingest_raw.py) does not yet pull all the source fields
+      required to make a meaningful join — the seed is kept as scaffolding
+      for a future ingest broadening. The placeholder literal
+      `'CONTRACTS'::varchar as award_category` in stg_awards.sql will be
+      replaced by a join against this seed at that point.
+    columns:
+      - name: type_code
+        tests:
+          - unique
+          - not_null
+      - name: type_description
+        tests:
+          - not_null
+      - name: category
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['contracts', 'grants']
